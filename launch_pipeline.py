@@ -1211,8 +1211,8 @@ def mosdepth(toml_config, done):
 
     output = toml_config["general"]["project_path"]
     name = output.rstrip("/").split("/")[-2].split("_", 1)[1]
-    threads = "4"
-    memory = "8"
+    threads = "3"
+    memory = "6"
     time = "00-03:00"
     email = toml_config["general"]["email"]
 
@@ -1383,8 +1383,8 @@ def toulligqc(toml_config, done):
 
 def epi2me(toml_config, done):
     tool = "epi2me"
-    cores = "24"
-    memory = "96"
+    cores = "12"
+    memory = "80"
     time = "00-06:00"
 
     output = toml_config["general"]["project_path"]
