@@ -16,6 +16,8 @@ try:
     )
     parser.add_argument("--flowcell", type=str, required=True, help="Flowcell.")
 
+    parser.add_argument("--meth_mod", type=str, required=True, help="Methylation.")
+
     args = parser.parse_args()
 
     fc = args.flowcell
