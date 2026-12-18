@@ -30,7 +30,7 @@ try:
     code = fc.split("_")[-1]
 
     slurmtmp = os.environ.get("SLURM_TMPDIR")
-    inputs = f"{slurmtmp}/{fc}"
+    inputs = f"{slurmtmp}/{fc}_{mod}"
     inputs = Path(inputs)
 
     # Load the CSV file
