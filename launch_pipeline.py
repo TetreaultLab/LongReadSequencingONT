@@ -710,10 +710,7 @@ def dorado_basecaller(toml_config, done):
             # Scale required job time based on amount of data
             hours = int(size_str) * 0.04
 
-            if toml_config["general"]["seq_type"] == "RNA":
-                hours = hours * 2
-
-            formatted_time = format_time(hours)
+            
 
             command = [
                 TOOL_PATH + DORADO,
@@ -756,10 +753,13 @@ def dorado_basecaller(toml_config, done):
                     ]
                 )
 
-            # For transcriptomic data, when activated
-            if "polya" in toml_config["general"]["analysis"]:
+            
+            if toml_config["general"]["seq_type"] == "RNA":
+                hours = hours * 2
+                # For transcriptomic data, add poly-a estimation
                 command.extend(["--estimate-poly-a"])
 
+            
             model = (
                 TOOL_PATH
                 + "main_pipelines/long-read/dorado_models/"
@@ -768,6 +768,8 @@ def dorado_basecaller(toml_config, done):
             command.extend([model, reads, ">", tmp_bam])
 
             command_str = " ".join(command)
+
+            formatted_time = format_time(hours)
 
             # create script
             job = output + "/scripts/" + tool + "_" + flowcell + ".slurm"
